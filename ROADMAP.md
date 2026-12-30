@@ -5,7 +5,7 @@ Notes on planned enhancements and API designs for `@zazuko/web-rdf-parser`.
 
 ## 2. CI / Automation
 
-- [x] Add `.github/workflows/ci.yml` to run:
+- [x] Add `.github/workflows/ci.yaml` to run:
   1. `npm run w3c:sync` (cached by `hashFiles('external-tests/w3c-tests.lock.json')`)
   2. `npm run type-check`
   3. `npm test`
