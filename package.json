@@ -1,6 +1,6 @@
 {
   "name": "@zazuko/web-rdf-parser",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "A lightweight, fast, zero-runtime-dependency RDF 1.1 & 1.2 Turtle, N-Triples, and N-Quads parser with native Web Streams support",
   "license": "MIT",
   "author": "Zazuko GmbH",
