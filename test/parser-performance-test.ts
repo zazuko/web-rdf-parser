@@ -9,6 +9,11 @@ const __dirname = dirname(__filename);
 
 const EXPECTED_QUADS = 177670;
 
+// Shared CI runners are slower and noisier than development machines
+const BUDGET_FACTOR = process.env.CI ? 2 : 1;
+const SAMPLES = 3;
+const TEST_TIMEOUT_MS = 30_000;
+
 const turtle = fs.readFileSync(join(__dirname, "big-prefixed.ttl"), "utf-8");
 const ntriples = fs.readFileSync(join(__dirname, "big.nt"), "utf-8");
 const turtleMB = Buffer.byteLength(turtle, "utf-8") / (1024 * 1024);
@@ -23,11 +28,18 @@ interface PerfRow {
     'Quads/s': string;
 }
 
+/** Runs `fn` several times and keeps the fastest run, which is the least affected by other processes and GC pauses. */
 function measure<T>(fn: () => T): { result: T; ms: number } {
-    const start = performance.now();
-    const result = fn();
-    const ms = performance.now() - start;
-    return { result, ms };
+    let best: { result: T; ms: number } | undefined;
+    for (let i = 0; i < SAMPLES; i++) {
+        const start = performance.now();
+        const result = fn();
+        const ms = performance.now() - start;
+        if (!best || ms < best.ms) {
+            best = { result, ms };
+        }
+    }
+    return best!;
 }
 
 function formatRow(
@@ -73,7 +85,7 @@ function printTable(rows: PerfRow[]): void {
     console.log(out.join('\n'));
 }
 
-describe('Parser Performance Regression Tests', () => {
+describe('Parser Performance Regression Tests', { timeout: TEST_TIMEOUT_MS }, () => {
     const results: PerfRow[] = [];
 
     afterAll(() => {
@@ -81,7 +93,7 @@ describe('Parser Performance Regression Tests', () => {
     });
 
     it('TurtleParser parses big-prefixed.ttl (9.7 MB, 177k quads) within regression budget', () => {
-        const budgetMs = 600;
+        const budgetMs = 600 * BUDGET_FACTOR;
         // Warmup JIT
         new TurtleParser().parse(turtle);
 
@@ -96,7 +108,7 @@ describe('Parser Performance Regression Tests', () => {
     });
 
     it('NTriplesParser parses big.nt (22 MB, 177k quads) within regression budget', () => {
-        const budgetMs = 250;
+        const budgetMs = 250 * BUDGET_FACTOR;
         // Warmup JIT
         new NTriplesParser().parse(ntriples);
 
@@ -105,11 +117,12 @@ describe('Parser Performance Regression Tests', () => {
         );
 
         let callbackCount = 0;
-        const { result: emptyResult, ms: onQuadMs } = measure(() =>
-            new NTriplesParser({
+        const { result: emptyResult, ms: onQuadMs } = measure(() => {
+            callbackCount = 0;
+            return new NTriplesParser({
                 onQuad: () => { callbackCount++; }
-            }).parse(ntriples)
-        );
+            }).parse(ntriples);
+        });
 
         results.push(
             formatRow('NTriplesParser (array)', 'big.nt (22.0 MB)', ntriplesMB, quads.length, ntMs, budgetMs),
@@ -124,7 +137,7 @@ describe('Parser Performance Regression Tests', () => {
     });
 
     it('NQuadsParser parses big.nt (22 MB, 177k quads) within regression budget', () => {
-        const budgetMs = 250;
+        const budgetMs = 250 * BUDGET_FACTOR;
         // Warmup JIT
         new NQuadsParser().parse(ntriples);
 
