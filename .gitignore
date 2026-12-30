@@ -1,0 +1,48 @@
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build output
+dist/
+build/
+coverage/
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# TypeScript
+*.tsbuildinfo
+
+# Logs
+*.log
+
+# Env
+.env
+.env.*
+
+# Test
+*.lcov
+
+# Misc
+*.swp
+*.tmp
+
+# VSCode launch configs
+.vscode/launch.json
+
+# Mac system files
+.AppleDouble
+.LSOverride
+
+# Others
+*.tgz
+
+external-tests/w3c-tests/

@@ -1,0 +1,13 @@
+{
+  "repo": "https://github.com/w3c/rdf-tests.git",
+  "branch": "main",
+  "commit": "d50a26826f57e04c356d5c30f47fc03125d2a370",
+  "paths": [
+    "rdf/rdf11/rdf-turtle",
+    "rdf/rdf12/rdf-turtle",
+    "rdf/rdf11/rdf-n-triples",
+    "rdf/rdf12/rdf-n-triples",
+    "rdf/rdf11/rdf-n-quads",
+    "rdf/rdf12/rdf-n-quads"
+  ]
+}

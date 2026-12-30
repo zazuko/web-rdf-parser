@@ -1,0 +1,76 @@
+{
+  "name": "@zazuko/web-rdf-parser",
+  "version": "1.0.0",
+  "description": "A lightweight, fast, zero-runtime-dependency RDF 1.1 & 1.2 Turtle, N-Triples, and N-Quads parser with native Web Streams support",
+  "license": "MIT",
+  "author": "Zazuko GmbH",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "rdf",
+    "rdfjs",
+    "rdf-1.2",
+    "turtle",
+    "ntriples",
+    "nquads",
+    "parser",
+    "web-streams",
+    "browser",
+    "zazuko"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "dist/cjs/src/index.js",
+  "types": "dist/esm/src/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/src/index.d.ts",
+        "default": "./dist/esm/src/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/src/index.d.ts",
+        "default": "./dist/cjs/src/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:w3c-turtle": "vitest run external-tests/w3c-turtle-suite.test.ts",
+    "test:w3c-turtle-12": "vitest run external-tests/w3c-turtle-suite-12.test.ts",
+    "test:w3c-ntriples": "vitest run external-tests/w3c-ntriples-suite.test.ts",
+    "test:w3c-nquads": "vitest run external-tests/w3c-nquads-suite.test.ts",
+    "test:w3c-streams": "vitest run external-tests/w3c-streams-suite.test.ts",
+    "test:perf": "vitest run test/parser-performance-test.ts",
+    "w3c:sync": "node scripts/sync-w3c-tests.mjs",
+    "w3c:update": "node scripts/sync-w3c-tests.mjs --update",
+    "test:ui": "vitest --ui",
+    "coverage": "vitest run --coverage",
+    "clean": "node --input-type=module -e \"import fs from 'node:fs'; fs.rmSync('dist', { recursive: true, force: true });\"",
+    "build": "npm run clean && npm run build:esm && npm run build:cjs",
+    "build:esm": "tsc -p tsconfig.build.json --outDir dist/esm",
+    "build:cjs": "tsc -p tsconfig.cjs.json && echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json",
+    "prepublishOnly": "npm run type-check && npm test && npm run build",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rdfjs/types": "^2.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/ui": "^5.1.2",
+    "@zazuko/env": "^3.0.6",
+    "rdf-isomorphic": "^2.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

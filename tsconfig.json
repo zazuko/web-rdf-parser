@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "outDir": "dist",
+    "rootDir": ".",
+    "strict": true,
+    "noImplicitAny": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "moduleResolution": "bundler",
+    "declaration": true,
+    "sourceMap": true,
+    "types": [
+      "vitest/globals"
+    ]
+  },
+  "include": [
+    "src/**/*",
+    "test/**/*",
+    "test-old/N3Lexer-error-test.ts",
+    "test-old/N3Lexer-test.ts",
+    "test-old/N3Parser-big-test.ts",
+    "test-old/N3Parser-debug-test.ts",
+    "test-old/N3Parser-error-test.ts",
+    "test-old/N3Parser-factory-test.ts",
+    "test-old/N3Parser-integer-literal-test.ts",
+    "test-old/N3Parser-n3-test.ts",
+    "test-old/N3Parser-shacl-test.ts",
+    "test-old/N3Parser-test.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+    "extends": "./tsconfig.json",
+    "include": [
+        "src/**/*"
+    ],
+    "exclude": [
+        "node_modules",
+        "dist",
+        "test",
+        "test-old",
+        "benchmarks",
+        "debug-*.ts",
+        "**/*.test.ts",
+        "external-tests"
+    ]
+}
